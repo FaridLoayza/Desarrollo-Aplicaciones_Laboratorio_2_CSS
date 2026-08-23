@@ -1,0 +1,56 @@
+<!--
+  ARCHIVO: contacto.html
+  Práctica CSS N°2
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Dreamhouse Store</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/contacto.css">
+</head>
+<body>
+
+  <header id="header">
+    <nav class="nav-principal">
+      <div class="logo"><img src="img/logo.png" alt="Logo Dreamhouse Store"> Dreamhouse Store</div>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Muñecas</a></li>
+        <li><a href="contacto.html" class="activo">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="encabezado-pagina">
+      <h1>Haz tu pedido</h1>
+      <p>Cuéntanos qué muñeca te gustó y te respondemos por correo o WhatsApp.</p>
+    </section>
+
+    <form class="form-contacto" action="#" method="post">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com">
+
+      <label for="producto">¿Qué muñeca te interesa?</label>
+      <input type="text" id="producto" name="producto" placeholder="Ej: Barbie Fashionista">
+
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu pedido o consulta"></textarea>
+
+      <button type="submit" id="btn-enviar" class="boton-enviar">Enviar pedido</button>
+    </form>
+  </main>
+
+  <footer id="footer">
+    <p>Práctica DP &copy; 2026 - Desarrollo de Aplicaciones</p>
+  </footer>
+
+</body>
+</html>

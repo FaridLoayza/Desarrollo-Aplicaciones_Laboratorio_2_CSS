@@ -1,0 +1,122 @@
+/* ==========================================================
+   main.css
+   Estilos generales del sitio 
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+  background-color: #fff5f8;
+  color: #5c2a3a;
+  line-height: 1.5;
+}
+
+/* selector simple por nombre */
+h1, h2, h3 {
+  color: #d6336c;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* selectores por id */
+#header {
+  background-color: #b84366;
+  padding: 1rem 2rem;
+}
+
+#footer {
+  background-color: #b84366;
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+}
+
+/* NAV con flexbox */
+.nav-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-principal .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+
+.nav-principal .logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+ 
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.nav-principal ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+
+.nav-principal ul li a {
+  color: #ffffff;
+  padding: 0.3rem 0;
+  position: relative;
+}
+
+
+.nav-principal ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background-color: #ffd1dc;
+  transition: width 0.3s ease;
+}
+
+
+.nav-principal ul li a:hover::after,
+.nav-principal ul li a.activo::after {
+  width: 100%;
+}
+
+.nav-principal ul li a:hover {
+  color: #ffd1dc;
+}
+
+a[target="_blank"] {
+  font-style: italic;
+}
+
+/* media query para tablets y celulares */
+@media (max-width: 768px) {
+  .nav-principal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .nav-principal ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+}

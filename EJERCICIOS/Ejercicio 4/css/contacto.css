@@ -1,0 +1,93 @@
+/* ==========================================================
+   contacto.css - estilos exclusivos de contacto.html
+   ========================================================== */
+
+.encabezado-pagina {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* pseudo-elemento con el logo como marca de agua, bien tenue */
+.encabezado-pagina::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 160px;
+  height: 160px;
+  background-image: url("../img/logo-fondo.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+}
+
+.form-contacto {
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-contacto label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.form-contacto input,
+.form-contacto textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #f3c7d6;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+/* pseudo-clase focus */
+.form-contacto input:focus,
+.form-contacto textarea:focus {
+  outline: none;
+  border-color: #d6336c;
+  background-color: #fff0f4;
+}
+
+/* selector de atributo */
+input[type="email"] {
+  font-style: italic;
+}
+
+
+.boton-enviar {
+  margin-top: 1.2rem;
+  padding: 0.7rem 1.6rem;
+  background-color: #d6336c;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  animation: latido 2.5s infinite;
+}
+
+.boton-enviar:hover {
+  background-color: #b02a5b;
+  transform: scale(1.05);
+  animation-play-state: paused;
+}
+
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214,51,108,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(214,51,108,0); }
+}
+
+@media (max-width: 600px) {
+  .form-contacto {
+    margin: 0 1rem 2rem;
+  }
+}
