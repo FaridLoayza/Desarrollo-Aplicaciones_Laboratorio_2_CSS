@@ -1,0 +1,465 @@
+zocosta · CSS
+/* ==========================================================
+   ejercicio5-renzocosta.css
+   Recreación de diseño - referencia: renzocosta.com
+   Selectores avanzados, pseudo-clases y pseudo-elementos
+   ========================================================== */
+ 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+.rc {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #333;
+}
+ 
+/* ---------- 1. Barra de anuncio ---------- */
+.anuncio {
+  background-color: #1a1a1a;
+  color: #fff;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.5rem;
+}
+ 
+.anuncio a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: bold;
+}
+ 
+/* ---------- 2. Nav con logo centrado ---------- */
+.rc-header {
+  border-bottom: 1px solid #eaeaea;
+  background-color: #fff;
+}
+ 
+.rc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.rc-buscador input {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  width: 160px;
+  outline: none;
+}
+ 
+.rc-buscador input:focus {
+  border-bottom-color: #7a1f2b;
+}
+ 
+.rc-menu-izq,
+.rc-menu-der {
+  display: flex;
+  list-style: none;
+  gap: 1.2rem;
+}
+ 
+.rc-menu-izq a,
+.rc-menu-der a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #444;
+  text-decoration: none;
+  position: relative;
+}
+ 
+.rc-menu-izq a::after,
+.rc-menu-der a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #7a1f2b;
+  transition: width 0.25s ease;
+}
+ 
+.rc-menu-izq a:hover::after,
+.rc-menu-der a:hover::after {
+  width: 100%;
+}
+ 
+.rc-logo {
+  text-align: center;
+  white-space: nowrap;
+}
+ 
+.rc-logo-nombre {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.8rem;
+  color: #7a1f2b;
+  display: block;
+}
+ 
+.rc-logo-nombre::first-letter {
+  font-size: 1.3em;
+}
+ 
+.rc-logo-tag {
+  font-size: 0.7rem;
+  font-style: italic;
+  color: #888;
+}
+ 
+.rc-iconos {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+ 
+/* tamaño de los íconos del nav (whatsapp, usuario, carrito) */
+.rc-icono {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+ 
+.rc-carrito { position: relative; }
+ 
+.rc-carrito[data-cantidad]::after {
+  content: attr(data-cantidad);
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #7a1f2b;
+  color: #fff;
+  font-size: 0.6rem;
+  font-family: sans-serif;
+  padding: 1px 5px;
+  border-radius: 50%;
+}
+ 
+/* ---------- Banner principal ---------- */
+/* EDITA ESTA LINEA: pon la ruta a tu propia foto de banner */
+.rc-hero {
+  position: relative;
+  height: 480px;
+  background-image: url('../img/hero-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+ 
+.rc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.45), transparent 65%);
+}
+ 
+.rc-hero-texto {
+  position: relative;
+  z-index: 1;
+  padding: 0 3rem;
+}
+ 
+.rc-hero-texto h1 {
+  font-size: 2.2rem;
+  text-transform: uppercase;
+}
+ 
+.rc-hero-texto p {
+  font-style: italic;
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+ 
+.rc-btn-hero {
+  display: inline-block;
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+ 
+.rc-btn-hero:hover {
+  background-color: #fff;
+  color: #333;
+}
+ 
+.rc-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 1;
+}
+ 
+.rc-flecha-izq { left: 1rem; }
+.rc-flecha-der { right: 1rem; }
+ 
+/* ---------- 3. Grid de categorías ---------- */
+.rc-categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.rc-cat {
+  position: relative;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  overflow: hidden;
+  text-decoration: none;
+}
+ 
+/* EDITA ESTAS 4 LINEAS: cada una con la ruta a tu propia foto de producto */
+.rc-cat-1 { background-image: url('../img/cat-billeteras.jpg'); }
+.rc-cat-2 { background-image: url('../img/cat-chestbag.jpg'); }
+.rc-cat-3 { background-image: url('../img/cat-calzados.jpg'); }
+.rc-cat-4 { background-image: url('../img/cat-neceseres.jpg'); }
+ 
+.rc-cat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent 60%);
+}
+ 
+.rc-cat span {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+}
+ 
+.rc-cat span i {
+  font-style: normal;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+ 
+.rc-cat:hover span i {
+  transform: translateX(6px);
+}
+ 
+.rc-categorias .rc-cat:first-child {
+  border-radius: 8px 0 0 8px;
+}
+ 
+.rc-categorias .rc-cat:last-child {
+  border-radius: 0 8px 8px 0;
+}
+ 
+.rc-cat:hover {
+  filter: brightness(1.08);
+}
+ 
+/* ---------- 4. Sección de servicios ---------- */
+.rc-servicios {
+  text-align: center;
+  background-color: #f4f4f4;
+  padding: 3rem 1.5rem;
+}
+ 
+.rc-servicios h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+ 
+.rc-servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 2rem auto 0;
+}
+ 
+.rc-servicio-icono {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1rem;
+  border: 2px solid #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+ 
+/* tamaño de la imagen dentro del círculo de cada servicio */
+.rc-servicio-icono img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+ 
+.rc-servicio:hover .rc-servicio-icono {
+  transform: translateY(-6px);
+  border-color: #7a1f2b;
+}
+ 
+.rc-servicio h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+ 
+.rc-servicio p {
+  font-size: 0.8rem;
+  color: #666;
+}
+ 
+/* ---------- 5. Footer ---------- */
+.rc-footer {
+  background-color: #6b6b6b;
+  color: #fff;
+  padding: 3rem 2rem 1.5rem;
+}
+ 
+.rc-footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(5, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+ 
+.rc-suscripcion button {
+  margin-top: 0.8rem;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+ 
+.rc-suscripcion button:hover {
+  background-color: #fff;
+  color: #6b6b6b;
+}
+ 
+.rc-footer-col h4 {
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+ 
+.rc-footer-col ul { list-style: none; }
+.rc-footer-col li { margin-bottom: 0.5rem; }
+ 
+.rc-footer-col a {
+  font-size: 0.8rem;
+  color: #eee;
+  text-decoration: none;
+}
+ 
+.rc-footer-col a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+ 
+.rc-footer hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+ 
+.rc-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+ 
+.rc-footer-logo {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.3rem;
+}
+ 
+.rc-footer-logo span {
+  display: block;
+  font-family: sans-serif;
+  font-size: 0.65rem;
+  font-style: italic;
+}
+ 
+.rc-medios-pago span {
+  display: inline-block;
+  background-color: #fff;
+  color: #333;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  margin-right: 0.4rem;
+}
+ 
+.rc-redes { display: flex; gap: 0.6rem; }
+ 
+.rc-redes a {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #6b6b6b;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+ 
+.rc-legal {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #ddd;
+  margin-top: 2rem;
+}
+ 
+/* ---------- Media queries: responsive ---------- */
+@media (max-width: 992px) {
+  .rc-nav { flex-wrap: wrap; justify-content: center; }
+  .rc-menu-izq, .rc-menu-der { order: 3; }
+  .rc-hero { height: 360px; }
+  .rc-categorias { grid-template-columns: repeat(2, 1fr); }
+  .rc-servicios-grid { grid-template-columns: repeat(2, 1fr); }
+  .rc-footer-top { grid-template-columns: repeat(2, 1fr); }
+}
+ 
+@media (max-width: 560px) {
+  .rc-hero-texto h1 { font-size: 1.4rem; }
+  .rc-categorias { grid-template-columns: 1fr; }
+  .rc-servicios-grid { grid-template-columns: 1fr; }
+  .rc-footer-top { grid-template-columns: 1fr; }
+  .rc-footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+ 

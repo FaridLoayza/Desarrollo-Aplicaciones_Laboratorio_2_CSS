@@ -1,0 +1,184 @@
+<!--
+  ARCHIVO: ejercicio5-renzocosta.html
+  Práctica CSS N°2 - Ejercicio 5: Recreación de diseño
+  Recrea la estructura, tipografía y comportamiento visual del sitio
+  renzocosta.com.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recreación de diseño - RenzoCosta (ejercicio 5)</title>
+  <link rel="stylesheet" href="css/ejercicio5-renzocosta.css">
+</head>
+<body class="rc">
+ 
+  <!-- 1. Barra de anuncio -->
+  <div class="anuncio">
+    ENVÍO GRATIS POR PEDIDOS SUPERIORES A S/349 PRECIO REGULAR. VER TÉRMINOS <a href="#">AQUÍ</a>
+  </div>
+ 
+  <!-- 2. Nav con logo centrado -->
+  <header class="rc-header">
+    <nav class="rc-nav">
+      <div class="rc-buscador">
+        <input type="text" placeholder="¿Qué estás buscando?">
+      </div>
+ 
+      <ul class="rc-menu-izq">
+        <li><a href="#">LO NUEVO</a></li>
+        <li><a href="#">HOMBRE</a></li>
+        <li><a href="#">MUJER</a></li>
+      </ul>
+ 
+      <div class="rc-logo">
+        <span class="rc-logo-nombre">RenzoCosta</span>
+        <span class="rc-logo-tag">Since 1973</span>
+      </div>
+ 
+      <ul class="rc-menu-der">
+        <li><a href="#">SERVICIOS</a></li>
+        <li><a href="#">OUTLET</a></li>
+      </ul>
+ 
+      <div class="rc-iconos">
+        <a href="#" aria-label="WhatsApp">💬</a>
+        <a href="#" aria-label="Mi cuenta">👤</a>
+        <a href="#" aria-label="Carrito" class="rc-carrito" data-cantidad="1">🛍️</a>
+      </div>
+    </nav>
+  </header>
+ 
+  <main>
+    <!-- Banner principal: la imagen de fondo se define en el CSS con .rc-hero -->
+    <section class="rc-hero">
+      <div class="rc-hero-texto">
+        <h1>SIEMPRE EN MOVIMIENTO</h1>
+        <p>Con nuestra nueva colección</p>
+        <a href="#" class="rc-btn-hero">VER COLECCIÓN</a>
+      </div>
+      <button class="rc-flecha rc-flecha-izq" aria-label="Anterior">‹</button>
+      <button class="rc-flecha rc-flecha-der" aria-label="Siguiente">›</button>
+    </section>
+
+
+    <!-- 3. Grid de categorías: cada imagen de fondo se define en el CSS
+         con .rc-cat-1, .rc-cat-2, .rc-cat-3, .rc-cat-4 -->
+    <section class="rc-categorias">
+      <a href="#" class="rc-cat rc-cat-1">
+        <span>BILLETERAS <i>›</i></span>
+      </a>
+      <a href="#" class="rc-cat rc-cat-2">
+        <span>CHEST BAG <i>›</i></span>
+      </a>
+      <a href="#" class="rc-cat rc-cat-3">
+        <span>CALZADOS <i>›</i></span>
+      </a>
+      <a href="#" class="rc-cat rc-cat-4">
+        <span>NECESERES <i>›</i></span>
+      </a>
+    </section>
+ 
+    <!-- 4. Sección de servicios -->
+    <section class="rc-servicios">
+      <h2>Compra a tu estilo</h2>
+      <p>De la manera más rápida y conveniente para ti.</p>
+ 
+      <div class="rc-servicios-grid">
+        <div class="rc-servicio">
+          <div class="rc-servicio-icono">🌐</div>
+          <h3>Compra online y recoge</h3>
+          <p>Haz tu compra en la web y recoge tu pedido en puntos autorizados.</p>
+        </div>
+        <div class="rc-servicio">
+          <div class="rc-servicio-icono">💬</div>
+          <h3>Compra por WhatsApp</h3>
+          <p>Chatea con nuestros asesores y compra fácil y rápido.</p>
+        </div>
+        <div class="rc-servicio">
+          <div class="rc-servicio-icono">🚚</div>
+          <h3>Entregas rápidas</h3>
+          <p>Recibe tu pedido hasta en 6 horas según tu distrito.</p>
+        </div>
+        <div class="rc-servicio">
+          <div class="rc-servicio-icono">🛡️</div>
+          <h3>Compra segura</h3>
+          <p>Compra únicamente a través de nuestros canales oficiales.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+ 
+  <!-- 5. Footer -->
+  <footer class="rc-footer">
+    <div class="rc-footer-top">
+      <div class="rc-suscripcion">
+        <h3>Regístrate y obtén 10% dscto.</h3>
+        <p>En tu primera compra</p>
+        <button type="button">SUSCRÍBETE AQUÍ</button>
+      </div>
+ 
+      <div class="rc-footer-col">
+        <h4>Conócenos</h4>
+        <ul>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Sostenibilidad</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+ 
+      <div class="rc-footer-col">
+        <h4>Visítanos</h4>
+        <ul>
+          <li><a href="#">Tiendas</a></li>
+        </ul>
+      </div>
+ 
+      <div class="rc-footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Cuidado del cuero</a></li>
+          <li><a href="#">Empaques</a></li>
+        </ul>
+      </div>
+ 
+      <div class="rc-footer-col">
+        <h4>Pedidos</h4>
+        <ul>
+          <li><a href="#">Facturación</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+        </ul>
+      </div>
+ 
+      <div class="rc-footer-col">
+        <h4>Términos y condiciones</h4>
+        <ul>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Campañas vigentes</a></li>
+        </ul>
+      </div>
+    </div>
+ 
+    <hr>
+ 
+    <div class="rc-footer-bottom">
+      <div class="rc-footer-logo">RenzoCosta <span>Since 1973</span></div>
+      <div class="rc-medios-pago">
+        <span>VISA</span><span>MASTERCARD</span><span>DINERS</span><span>AMEX</span>
+      </div>
+      <div class="rc-redes">
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="Instagram">IG</a>
+      </div>
+    </div>
+ 
+    <p class="rc-legal">2026 RENZOCOSTA. TODOS LOS DERECHOS RESERVADOS.</p>
+  </footer>
+ 
+</body>
+</html>
